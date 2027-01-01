@@ -12,6 +12,7 @@
 - **`package.json` / `package-lock.json`**: Shared Three.js, React Three Fiber, Drei, Remotion, and 3D asset CLI definitions.
 - **`tools/`**: Shared scripts and utilities needed across videos:
   - `tools/kie-cli.mjs`: Official zero-dependency Kie AI CLI & local stdio MCP server (`https://kie.ai/cli/kie-cli.mjs`).
+  - `tools/checks/`: Automated Python/Blender QA checks (MIT, from `WinkLore/ricksclips-style-shorts`; keep `LICENSE`): `still_frame.py`, `smooth_camera.py`, `side_by_side.py`, `compare.py`, `ground_colour.py`, `held_pose.py`, `pass_through.py`.
   - Future reusable C++ previs/post-production renderers belong under `tools/cpp/` (keep renderer source files for reuse across videos).
 - **Video project folders** (e.g., `video25/`, or `1 First gen/Projects/video1`–`video24` when present): Keep old video projects stored until the user explicitly asks to remove them.
 
@@ -29,7 +30,9 @@
 | **Zig (`zig c++`)** | Modern C++20 compiler for Step 1 (3D previs) and Step 3 (post-production edits) | `0.17.1` installed at `%LOCALAPPDATA%\Programs\Zig\zig-x86_64-windows-0.17.1` (on User `PATH`). **Use `zig c++`, NOT legacy MinGW `g++` 6.3.0.** |
 | **FFmpeg & FFprobe** | Frame extraction, video slicing, audio/video muxing | `9.1-full_build-www.gyan.dev` (on `PATH`). |
 | **Node.js / npm** | Runtime for `tools/kie-cli.mjs`, Remotion, and Three.js | `node v24.8.0` / `npm 11.6.0` (on `PATH`). |
-| **Blender** | Alternative 3D previs / asset tool | `Blender 5.3.1` (`blender` on `PATH`). |
+| **Python 3.12** | Runs automated QA checks in `tools/checks/` | `Python 3.12.10` with `numpy 2.2.6` and `opencv-python` (`cv2 4.13.0`) already installed. |
+| **QA Checks (`tools/checks/`)** | Catches calm/static stretches, shaky camera, bad ground color casts, frozen poses, mesh pass-through, and builds side-by-side sheets | Run with `python tools/checks/<script>.py` (or `blender -b <file.blend> --python tools/checks/pass_through.py -- ...`). |
+| **Blender** | Alternative 3D previs / headless Cycles render tool | `Blender 5.3.1` (`blender` on `PATH`). |
 | **Three.js / Remotion** | Alternative JS/3D previs & programmatic video engine | Declared in `package.json` (`three ^0.187.0`, `@react-three/fiber`, `@react-three/drei`, `remotion 4.0.549`). |
 | **Kie AI CLI** | Primary pay-as-you-go provider for HappyWan, Kling, and Suno (`ai-music-api/*`) | `node --env-file=.env tools/kie-cli.mjs <cmd>` (reads `process.env.KIE_API_KEY` only — always pass `--env-file=.env` or export it). Supports `price`, `balance`, `doc`, `run --max-credits N`, `status`, and `mcp`. **Note:** `kie-cli.mjs` currently filters out `seedance` / `bytedance/v1-(pro|lite)`; use **fal** or the Kie web UI for Seedance. |
 | **Kling AI MCP** | 2D animation / image-to-video & image generation | Installed as the `kling-ai` MCP plugin in Antigravity. |
@@ -46,6 +49,7 @@ Follow this order to keep quality high and avoid paying to regenerate broken sho
   - Do **not** call any paid video model during pre-production.
   - Keep reusable C++ renderer source files under `tools/cpp/` for future videos.
   - Fix timing, framing, and movement issues here before moving to Step 2.
+  - Run QA checks on previs renders where applicable: `python tools/checks/smooth_camera.py <video>`, `python tools/checks/still_frame.py <video>`, and `pass_through.py` (for Blender scenes).
 
 ### 2. Production (paid by the second — explicit approval required)
 - Take the best frame from each previs shot and create cinematic reference stills (same framing, positions, and colours; real materials, lighting, and detail; no unintended text/logos). Show stills side-by-side with previs frames for approval.
@@ -57,7 +61,7 @@ Follow this order to keep quality high and avoid paying to regenerate broken sho
   2. Wait for the user's explicit OK.
   3. **Run once only.** If a job looks stuck or fails, **do NOT retry automatically** — report it and wait for user approval so credits are not charged twice.
 - Optional music: Generate an instrumental track with **Suno** (`ai-music-api/generate` via Kie AI) after inspecting shot timing — always report price and get OK first, then mix under existing audio with FFmpeg.
-- Compare the finished video side-by-side with the previs and flag anything that doesn't match.
+- Compare the finished video side-by-side with the previs (`python tools/checks/side_by_side.py ...` for keyframe sheets) and flag anything that doesn't match.
 
 ### 3. Post-production (free, local)
 - Apply targeted fixes directly on top of the finished video using **C++ (`zig c++`) + FFmpeg** — do **not** regenerate the whole video for:

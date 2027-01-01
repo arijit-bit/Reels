@@ -15,3 +15,7 @@ node_modules/
 # Google Drive sync temp folders
 .tmp.driveupload/
 .tmp.drivedownload/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
