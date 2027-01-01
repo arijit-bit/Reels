@@ -9,6 +9,7 @@
 ## Workspace Folder Structure
 ### Tracked in GitHub (tools, engine, context, and active/archived projects)
 - **`AGENTS.md`**: Workspace rules, tool inventory, video creation workflow, and GitHub sync rules.
+- **`.agents/skills/tideframe/`**: Antigravity workspace skill (MIT, Tideframe v1.0.2) for 100% free local vertical 3D fact Shorts (Three.js procedural stage + 48 kHz synthesized SFX/score + auto-versioned render/check driver + fact/pacing guides + `MY_STYLE.md`).
 - **`package.json` / `package-lock.json`**: Shared Three.js, React Three Fiber, Drei, Remotion, and 3D asset CLI definitions.
 - **`tools/`**: Shared scripts and utilities needed across videos:
   - `tools/kie-cli.mjs`: Official zero-dependency Kie AI CLI & local stdio MCP server (`https://kie.ai/cli/kie-cli.mjs`).
@@ -25,6 +26,7 @@
 - **`Final Videos/`**: Exported `.mp4` renders (`e:\Reels\Final Videos\`).
 - **`node_modules/`**: Installed JS packages (note: folder is synced by Google Drive, so confirm before running `npm ci` locally if absent).
 - **`.env`**: Local API keys (e.g., `ELEVENLABS_API_KEY`, `KIE_API_KEY`). **Never commit `.env` and never ask the user to paste API keys into chat.**
+- **`.agents/skills/tideframe/.runtime/`**, **`exports/`**, **`study-local/`**, **`voice.wav`**: Tideframe's local `three@0.186.0` runtime (exact SHA-256 verified pair; separate from root `package.json`'s `three@^0.187.0`), rendered test/draft outputs, reference study sheets, and private voice tracks.
 - **`.tmp.driveupload/` / `.tmp.drivedownload/`**: Google Drive Desktop sync temp folders.
 
 ## Installed Tools & Engines
@@ -36,11 +38,20 @@
 | **Python 3.12** | Runs automated QA checks in `tools/checks/` | `Python 3.12.10` with `numpy 2.2.6` and `opencv-python` (`cv2 4.13.0`) already installed. |
 | **QA Checks (`tools/checks/`)** | Catches calm/static stretches, shaky camera, bad ground color casts, frozen poses, mesh pass-through, and builds side-by-side sheets | Run with `python tools/checks/<script>.py` (or `blender -b <file.blend> --python tools/checks/pass_through.py -- ...`). |
 | **Puppet Engines (`tools/puppets/`)** | Code-generated 2D stickman/cartoon characters (no character 3D downloads needed) | `studio/` (9:16 SVG→PNG cards; pass `STUDIO_CHROME="C:\Program Files\Google\Chrome\Application\chrome.exe"`), `what-if/` (16:9 Three.js puppets). |
+| **Tideframe Skill (`.agents/skills/tideframe/`)** | 100% free local vertical 3D fact Shorts (Three.js + WebGL 2 in headless Chrome + synthesized audio + auto-versioned `exports/vN/` + rig/loudness checks + `MY_STYLE.md`) | `node scripts/make.mjs doctor`, `test`, `draft`, `final`, and `node scripts/study.mjs <clip>` / `clear` (run inside `.agents/skills/tideframe/`; uses local `.runtime/` `three@0.186.0`). |
 | **Blender** | Alternative 3D previs / headless Cycles render tool | `Blender 5.3.1` (`blender` on `PATH`). |
 | **Three.js / Remotion** | Alternative JS/3D previs & programmatic video engine | Declared in `package.json` (`three ^0.187.0`, `@react-three/fiber`, `@react-three/drei`, `remotion 4.0.549`). |
 | **Kie AI CLI** | Primary pay-as-you-go provider for HappyWan, Kling, and Suno (`ai-music-api/*`) | `node --env-file=.env tools/kie-cli.mjs <cmd>` (reads `process.env.KIE_API_KEY` only — always pass `--env-file=.env` or export it). Supports `price`, `balance`, `doc`, `run --max-credits N`, `status`, and `mcp`. **Note:** `kie-cli.mjs` currently filters out `seedance` / `bytedance/v1-(pro|lite)`; use **fal** or the Kie web UI for Seedance. |
 | **Kling AI MCP** | 2D animation / image-to-video & image generation | Installed as the `kling-ai` MCP plugin in Antigravity. |
 | **fal MCP (optional backup)** | Backup video provider when Kie AI is busy (incl. Seedance) | `https://mcp.fal.ai/mcp-relay` (Streamable HTTP + browser OAuth; no API key required). Configure manually if needed. |
+
+## Video Output Options (Pick the Best Pipeline for Each Video)
+| Option | Best For | Tools Used | Cost |
+|---|---|---|---|
+| **A. Cinematic AI + C++ (`Absolute Cinema`)** | Photoreal cinematic shots, sci-fi/action, VFX edits | `zig c++` previs → stills → HappyWan / Seedance / Kling → `zig c++` + FFmpeg post | Paid per second (approval required) |
+| **B. Local 3D Fact Shorts (`Tideframe`)** | Surprising science/history/fact vertical 9:16 Shorts with procedural 3D, live water, captions & synthesized audio | `.agents/skills/tideframe/` (`stage.mjs`, `sound.mjs`, `make.mjs`, `study.mjs`, `MY_STYLE.md`) | Free (100% local) |
+| **C. 2D Stickman / Cartoon in 3D (`Ricks Clips` tools)** | Story/explainer cartoons with drawn 2D characters in lit 3D worlds | `tools/puppets/studio/` (9:16 Blender Cycles) or `tools/puppets/what-if/` (16:9 Three.js/Remotion) | Free (100% local) |
+| **Shared QA Layer** | Check motion, camera smoothness, lighting casts, frozen poses, clipping, and side-by-side sheets | `tools/checks/*.py` + Tideframe's `check.json` / `study.mjs` | Free (100% local) |
 
 ## How to Proceed Making a Video (3-Step Absolute Cinema Workflow)
 Follow this order to keep quality high and avoid paying to regenerate broken shots:

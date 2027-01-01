@@ -22,3 +22,9 @@ __pycache__/
 
 # Headless browser cache downloaded by studio puppets (if STUDIO_CHROME isn't set)
 tools/puppets/studio/.browser/
+
+# Tideframe local runtime, rendered exports, study output, and private voice tracks
+.agents/skills/tideframe/.runtime/
+.agents/skills/tideframe/exports/
+.agents/skills/tideframe/study-local/
+.agents/skills/tideframe/voice.wav
