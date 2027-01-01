@@ -8,6 +8,10 @@ node_modules/
 /Final Videos/
 *.onnx
 
+# Local media assets & thumbnails (kept locally only — excluded from GitHub repo)
+/assets/
+/thumbnails/
+
 # Google Drive sync temp folders
 .tmp.driveupload/
 .tmp.drivedownload/
