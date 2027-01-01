@@ -1,0 +1,31 @@
+{
+  "name": "reels-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared Remotion, Three.js, React Three Fiber, and 3D asset tooling for @etrellyoutube",
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/captions": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/install-whisper-cpp": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.549",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "gltfjsx": "^6.5.3",
+    "typescript": "^5.8.3"
+  }
+}

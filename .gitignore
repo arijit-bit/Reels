@@ -1,0 +1,13 @@
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# Dependencies
+node_modules/
+
+# Large rendered outputs & downloadable voice models (exceed GitHub 100 MB limit)
+/Final Videos/
+*.onnx
+
+# Google Drive sync temp folders
+.tmp.driveupload/
+.tmp.drivedownload/
