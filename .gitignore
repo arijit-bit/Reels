@@ -19,3 +19,6 @@ node_modules/
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# Headless browser cache downloaded by studio puppets (if STUDIO_CHROME isn't set)
+tools/puppets/studio/.browser/

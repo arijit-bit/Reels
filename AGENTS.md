@@ -13,6 +13,9 @@
 - **`tools/`**: Shared scripts and utilities needed across videos:
   - `tools/kie-cli.mjs`: Official zero-dependency Kie AI CLI & local stdio MCP server (`https://kie.ai/cli/kie-cli.mjs`).
   - `tools/checks/`: Automated Python/Blender QA checks (MIT, from `WinkLore/ricksclips-style-shorts`; keep `LICENSE`): `still_frame.py`, `smooth_camera.py`, `side_by_side.py`, `compare.py`, `ground_colour.py`, `held_pose.py`, `pass_through.py`.
+  - `tools/puppets/`: Code-generated 2D stickman/cartoon puppet engines (MIT, from `WinkLore/ricksclips-style-shorts`; keep `LICENSE`):
+    - `tools/puppets/studio/`: Vertical 9:16 SVG→PNG puppet card generator for Blender/video workflows (set `STUDIO_CHROME` to existing Chrome/Edge to avoid downloading headless Chrome; requires `esbuild` when first running `make.mjs`).
+    - `tools/puppets/what-if/`: Horizontal 16:9 canvas/Three.js puppet engine (uses `three` from `package.json`).
   - Future reusable C++ previs/post-production renderers belong under `tools/cpp/` (keep renderer source files for reuse across videos).
 - **Video project folders** (e.g., `video25/`, or `1 First gen/Projects/video1`–`video24` when present): Keep old video projects stored until the user explicitly asks to remove them.
 
@@ -32,6 +35,7 @@
 | **Node.js / npm** | Runtime for `tools/kie-cli.mjs`, Remotion, and Three.js | `node v24.8.0` / `npm 11.6.0` (on `PATH`). |
 | **Python 3.12** | Runs automated QA checks in `tools/checks/` | `Python 3.12.10` with `numpy 2.2.6` and `opencv-python` (`cv2 4.13.0`) already installed. |
 | **QA Checks (`tools/checks/`)** | Catches calm/static stretches, shaky camera, bad ground color casts, frozen poses, mesh pass-through, and builds side-by-side sheets | Run with `python tools/checks/<script>.py` (or `blender -b <file.blend> --python tools/checks/pass_through.py -- ...`). |
+| **Puppet Engines (`tools/puppets/`)** | Code-generated 2D stickman/cartoon characters (no character 3D downloads needed) | `studio/` (9:16 SVG→PNG cards; pass `STUDIO_CHROME="C:\Program Files\Google\Chrome\Application\chrome.exe"`), `what-if/` (16:9 Three.js puppets). |
 | **Blender** | Alternative 3D previs / headless Cycles render tool | `Blender 5.3.1` (`blender` on `PATH`). |
 | **Three.js / Remotion** | Alternative JS/3D previs & programmatic video engine | Declared in `package.json` (`three ^0.187.0`, `@react-three/fiber`, `@react-three/drei`, `remotion 4.0.549`). |
 | **Kie AI CLI** | Primary pay-as-you-go provider for HappyWan, Kling, and Suno (`ai-music-api/*`) | `node --env-file=.env tools/kie-cli.mjs <cmd>` (reads `process.env.KIE_API_KEY` only — always pass `--env-file=.env` or export it). Supports `price`, `balance`, `doc`, `run --max-credits N`, `status`, and `mcp`. **Note:** `kie-cli.mjs` currently filters out `seedance` / `bytedance/v1-(pro|lite)`; use **fal** or the Kie web UI for Seedance. |
