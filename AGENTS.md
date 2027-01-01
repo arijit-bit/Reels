@@ -12,6 +12,7 @@
 - **`.agents/skills/tideframe/`**: Antigravity workspace skill (MIT, Tideframe v1.0.2) for 100% free local vertical 3D fact Shorts (Three.js procedural stage + 48 kHz synthesized SFX/score + auto-versioned render/check driver + fact/pacing guides + `MY_STYLE.md`).
 - **`package.json` / `package-lock.json`**: Shared Three.js, React Three Fiber, Drei, Remotion, and 3D asset CLI definitions.
 - **`tools/`**: Shared scripts and utilities needed across videos:
+  - `tools/setup.ps1`: Cross-device Windows bootstrap script (checks machine tools, installs root `npm ci`, `tools/puppets/studio` `esbuild`, and verifies Tideframe's `.runtime` `three@0.186.0` SHA-256 hashes; pass `-RunDoctor` to also test WebGL 2).
   - `tools/kie-cli.mjs`: Official zero-dependency Kie AI CLI & local stdio MCP server (`https://kie.ai/cli/kie-cli.mjs`).
   - `tools/checks/`: Automated Python/Blender QA checks (MIT, from `WinkLore/ricksclips-style-shorts`; keep `LICENSE`): `still_frame.py`, `smooth_camera.py`, `side_by_side.py`, `compare.py`, `ground_colour.py`, `held_pose.py`, `pass_through.py`.
   - `tools/puppets/`: Code-generated 2D stickman/cartoon puppet engines (MIT, from `WinkLore/ricksclips-style-shorts`; keep `LICENSE`):
@@ -24,7 +25,7 @@
 - **`assets/`**: Local shared images, 3D assets, reference trailers, and audio.
 - **`thumbnails/`**: Local generated thumbnail assets.
 - **`Final Videos/`**: Exported `.mp4` renders (`e:\Reels\Final Videos\`).
-- **`node_modules/`**: Installed JS packages (note: folder is synced by Google Drive, so confirm before running `npm ci` locally if absent).
+- **`node_modules/`**: Installed JS packages (per-machine only — never commit to GitHub, and exclude from Google Drive Desktop sync if possible). Run `tools/setup.ps1` on any fresh machine.
 - **`.env`**: Local API keys (e.g., `ELEVENLABS_API_KEY`, `KIE_API_KEY`). **Never commit `.env` and never ask the user to paste API keys into chat.**
 - **`.agents/skills/tideframe/.runtime/`**, **`exports/`**, **`study-local/`**, **`voice.wav`**: Tideframe's local `three@0.186.0` runtime (exact SHA-256 verified pair; separate from root `package.json`'s `three@^0.187.0`), rendered test/draft outputs, reference study sheets, and private voice tracks.
 - **`.tmp.driveupload/` / `.tmp.drivedownload/`**: Google Drive Desktop sync temp folders.
